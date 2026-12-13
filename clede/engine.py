@@ -64,7 +64,7 @@ Bonus:
   CLOSE <a> <b> | REOPEN <a> <b>           B-2 road closures
   LOAD <vehicle> <capacity>                B-3 0/1 loading plan for one van
   WINDOWS <vehicle> <id>:<start>:<end> ... B-4 non-overlapping service windows
-Other: HELP, QUIT (interactive). Text after # is a comment."""
+Other: HELP; QUIT or EXIT stops reading input. Text after # is a comment."""
 
 
 def strip_comment(line):
@@ -538,6 +538,7 @@ class Engine:
     # ----- inspection ------------------------------------------------------------------
 
     def _help(self, args):
+        self._arity(args, 0, "HELP")
         return _Result("QUERY", HELP_TEXT.splitlines())
 
     def _vehicle_text(self, vehicle):

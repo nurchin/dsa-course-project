@@ -113,6 +113,7 @@ class RejectionTest(unittest.TestCase):
         self.assertRejected("SHOW", error_of(self.engine, "SHOW EVERYTHING")[7:])
         self.assertRejected("ROUTE A", "usage: ROUTE <from> <to>")
         self.assertRejected("LOAD V1 big", "capacity must be an integer, not 'big'")
+        self.assertRejected("HELP me", "usage: HELP")
 
     def test_map_is_static_after_initialization(self):
         self.assertRejected("VERTEX E", "the map is static: it was frozen at event #7, "

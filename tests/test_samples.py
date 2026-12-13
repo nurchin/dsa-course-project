@@ -2,6 +2,7 @@
 import os
 import subprocess
 import sys
+import tempfile
 import unittest
 
 from tests.support import EXPECTED, ROOT, SAMPLE_RUNS, SAMPLES, sample_output
@@ -47,6 +48,17 @@ class CommandLineTest(unittest.TestCase):
         result = self.cli("no_such_file.txt")
         self.assertEqual(result.returncode, 2)
         self.assertIn("cannot read no_such_file.txt", result.stderr)
+
+    def test_windows_notepad_file(self):
+        # UTF-8 byte-order mark, CRLF line endings and tabs, as Notepad may save them.
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "notepad.txt")
+            with open(path, "wb") as handle:
+                handle.write(b"\xef\xbb\xbfVERTEX A B\r\nROAD\tA  B 3\r\nROUTE A B\r\n")
+            result = self.cli(path)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn("ERROR", result.stdout)
+        self.assertIn("ROUTE A -> B: A-B, cost 3", result.stdout)
 
     def test_bst_flag(self):
         result = self.cli("--bst", os.path.join(SAMPLES, "bst_deletions.txt"))

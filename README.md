@@ -24,9 +24,11 @@ Only the standard library is used; there is nothing to install.
 All required structures are our own code: the BST/AVL tree, the vehicle
 linked list, the FIFO queue, the binary heap, the adjacency-list graph with
 Dijkstra, and the audit doubly linked list. Python lists are used only as raw
-array storage (the heap array, the graph's vertex array), which the
-specification allows. No `heapq`, `collections.deque`, `bisect`, `sorted`,
-graph library or similar replaces any of them.
+array storage (the heap array, the graph's vertex array, the arrival-order
+record of requests, the dynamic-programming table), which the specification
+allows. No `heapq`, `collections.deque`, `bisect`, `sorted`, graph library or
+similar replaces any of them. The only built-in dictionaries map command
+keywords to the functions that handle them; they store no simulation data.
 
 ## Build
 
@@ -60,6 +62,9 @@ Options:
 
 With no script and a terminal, the program is interactive. With no script and
 piped input (`python3 -m clede < file.txt`), it runs the input as a script.
+Command files may be UTF-8 with or without a byte-order mark (as Windows
+Notepad saves them), with Windows or Unix line endings, and with spaces or
+tabs between words.
 
 Each command is one **event**. In script mode the output shows `#<event> <command>`
 followed by the result, indented. The same input always gives the same output.
@@ -241,7 +246,7 @@ From this folder:
 python3 -m unittest discover -s tests -v
 ```
 
-139 tests, all passing; they take about two seconds. They cover:
+141 tests, all passing; they take about three seconds. They cover:
 
 | File | What it checks |
 |------|----------------|
@@ -254,9 +259,10 @@ python3 -m unittest discover -s tests -v
 | `test_closures.py` | B-2 changed routes, unreachable routes, reopening, dispatch with closures |
 | `test_audit_log.py` | append-only, frozen entries, forward/backward walks, every command logged with increasing event numbers |
 | `test_dispatcher.py` | reference scenario, emergency/routine ordering and ties, vehicle choice and ID ties, capabilities, bypassing unserviceable requests in place, no assignment possible, random sessions checked with `VERIFY` after every command |
+| `test_reference_model.py` | the dispatcher against an independent model (plain dictionaries, Floyd-Warshall, brute-force rules) over 150 random sessions: every DISPATCH must pick the same request, vehicle and cost, and every COMPLETE, CANCEL, CLOSE, REOPEN and REMOVE must be accepted or rejected exactly as the model says |
 | `test_engine.py` | duplicate IDs, unknown IDs, illegal state transitions, malformed input, empty operations, rejected commands leave the state unchanged, determinism, 3000 random garbage lines without a crash |
 | `test_loading.py`, `test_windows.py` | B-3 and B-4 against brute force, tie and endpoint rules, bad input |
-| `test_samples.py` | every sample script gives its recorded output in `tests/expected/`; the command line runs |
+| `test_samples.py` | every sample script gives its recorded output in `tests/expected/`; the command line runs, including a Notepad-style file |
 
 `tests/expected/*.out` holds the recorded output of each sample. After a
 deliberate change to the output format, re-record it with

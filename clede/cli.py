@@ -6,6 +6,7 @@ Scripts run in the order given, sharing one simulation; each command is
 echoed as "#<event> <command>" with its result indented below. With no
 script and a terminal on stdin, or with -i after the scripts, commands are
 read interactively. With no script and piped stdin, stdin is run as a script.
+Input may be UTF-8 with or without a byte-order mark, with any line endings.
 """
 from __future__ import annotations
 
@@ -77,7 +78,7 @@ def main(argv=None):
     texts = []
     for path in options.scripts:
         try:
-            with open(path, encoding="utf-8", errors="replace") as handle:
+            with open(path, encoding="utf-8-sig", errors="replace") as handle:
                 texts.append(handle.read())
         except OSError as exc:
             print(f"error: cannot read {path}: {exc.strerror}", file=sys.stderr)
@@ -90,6 +91,6 @@ def main(argv=None):
     if options.interactive or (not options.scripts and sys.stdin.isatty()):
         interactive(engine, out)
     elif not options.scripts:
-        stdin = io.TextIOWrapper(sys.stdin.buffer, encoding="utf-8", errors="replace")
+        stdin = io.TextIOWrapper(sys.stdin.buffer, encoding="utf-8-sig", errors="replace")
         run_lines(engine, stdin, out)
     return 0
