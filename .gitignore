@@ -30,8 +30,9 @@ htmlcov/
 .nox/
 .ipynb_checkpoints/
 
-# ---------------------------------------------------------------- Submission archives
+# ---------------------------------------------------------------- Submission archives and notes
 *.zip
+VIDEO_SCRIPTS.md
 
 # ---------------------------------------------------------------- OS files
 .DS_Store
