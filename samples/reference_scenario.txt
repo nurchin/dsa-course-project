@@ -1,0 +1,26 @@
+# Reference scenario from Section 4 of the specification.
+# Run:  python3 -m clede samples/reference_scenario.txt
+#
+# Expected: the first DISPATCH assigns E1 to V1 by route A-B-C-D, cost 7;
+# after COMPLETE E1, V1 is available at D and R1 is still pending.
+
+VERTEX A B C D
+ROAD A B 2
+ROAD B C 3
+ROAD A C 8
+ROAD C D 2
+ROAD B D 7
+
+VEHICLE V1 A BOTH
+PACKAGE P1 C
+ROUTINE R1 P1
+EMERGENCY E1 D 5
+
+DISPATCH
+COMPLETE E1
+
+SHOW VEHICLES
+SHOW REQUESTS
+SHOW QUEUES
+ROUTE A D
+SHOW LOG

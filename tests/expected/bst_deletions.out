@@ -1,0 +1,88 @@
+#1 VERTEX Hub Annex
+    OK: added vertices Hub, Annex
+#2 REMOVE PACKAGE P50
+    ERROR: the package index is empty; nothing to delete
+#3 PACKAGE P50 Hub
+    OK: package P50 -> Hub (weight 1, value 1)
+    map frozen: 2 vertices, 0 roads (static from now on)
+#4 PACKAGE P30 Hub
+    OK: package P30 -> Hub (weight 1, value 1)
+#5 PACKAGE P70 Hub
+    OK: package P70 -> Hub (weight 1, value 1)
+#6 PACKAGE P20 Hub
+    OK: package P20 -> Hub (weight 1, value 1)
+#7 PACKAGE P40 Annex
+    OK: package P40 -> Annex (weight 1, value 1)
+#8 PACKAGE P60 Annex
+    OK: package P60 -> Annex (weight 1, value 1)
+#9 PACKAGE P80 Hub
+    OK: package P80 -> Hub (weight 1, value 1)
+#10 PACKAGE P65 Annex
+    OK: package P65 -> Annex (weight 1, value 1)
+#11 PACKAGE P30 Annex
+    ERROR: duplicate package ID P30
+#12 SHOW TREE
+    package index: plain BST, 8 packages, height 4
+      P50 (h=4, bf=-1)
+      |-- L: P30 (h=2, bf=0)
+      |   |-- L: P20 (h=1, bf=0)
+      |   `-- R: P40 (h=1, bf=0)
+      `-- R: P70 (h=3, bf=+1)
+          |-- L: P60 (h=2, bf=-1)
+          |   `-- R: P65 (h=1, bf=0)
+          `-- R: P80 (h=1, bf=0)
+#13 FIND PACKAGE P65
+    FOUND: package P65 -> Annex (weight 1, value 1), waiting
+      search path: P50 -> P70 -> P60 -> P65
+#14 FIND PACKAGE P99
+    NOT FOUND: no package P99
+      search path: P50 -> P70 -> P80
+#15 REMOVE PACKAGE P20
+    OK: package P20 deleted (leaf)
+#16 SHOW TREE
+    package index: plain BST, 7 packages, height 4
+      P50 (h=4, bf=-1)
+      |-- L: P30 (h=2, bf=-1)
+      |   `-- R: P40 (h=1, bf=0)
+      `-- R: P70 (h=3, bf=+1)
+          |-- L: P60 (h=2, bf=-1)
+          |   `-- R: P65 (h=1, bf=0)
+          `-- R: P80 (h=1, bf=0)
+#17 REMOVE PACKAGE P60
+    OK: package P60 deleted (one child)
+#18 SHOW TREE
+    package index: plain BST, 6 packages, height 3
+      P50 (h=3, bf=0)
+      |-- L: P30 (h=2, bf=-1)
+      |   `-- R: P40 (h=1, bf=0)
+      `-- R: P70 (h=2, bf=0)
+          |-- L: P65 (h=1, bf=0)
+          `-- R: P80 (h=1, bf=0)
+#19 REMOVE PACKAGE P50
+    OK: package P50 deleted (two children; replaced by in-order successor P65)
+#20 SHOW TREE
+    package index: plain BST, 5 packages, height 3
+      P65 (h=3, bf=0)
+      |-- L: P30 (h=2, bf=-1)
+      |   `-- R: P40 (h=1, bf=0)
+      `-- R: P70 (h=2, bf=-1)
+          `-- R: P80 (h=1, bf=0)
+#21 ROUTINE R1 P40
+    OK: routine request R1 for package P40 -> Annex, arrival 1, pending
+#22 REMOVE PACKAGE P40
+    ERROR: cannot delete package P40: pending request R1 refers to it
+#23 CANCEL R1
+    CANCELLED: R1 (routine, package P40), was pending
+#24 REMOVE PACKAGE P40
+    OK: package P40 deleted (leaf)
+#25 REMOVE PACKAGE P99
+    ERROR: unknown package P99
+#26 SHOW PACKAGES
+    packages: 4, in-order walk of the plain BST
+      ID   DEST   WEIGHT  VALUE  STATUS
+      P30  Hub    1       1      waiting
+      P65  Annex  1       1      waiting
+      P70  Hub    1       1      waiting
+      P80  Hub    1       1      waiting
+#27 VERIFY
+    OK: all structures consistent (plain BST valid, request index valid, heap property holds, routine queue in arrival order, vehicles, requests and packages agree)

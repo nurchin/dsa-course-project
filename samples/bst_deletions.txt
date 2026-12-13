@@ -1,0 +1,37 @@
+# FR-2.1: package index insert, find and the four deletion cases.
+# Run with the plain (unbalanced) BST:
+#   python3 -m clede --bst samples/bst_deletions.txt
+# It also runs on the default AVL tree; these inserts need no rotations.
+
+VERTEX Hub Annex
+
+REMOVE PACKAGE P50     # empty tree: rejected
+
+PACKAGE P50 Hub
+PACKAGE P30 Hub
+PACKAGE P70 Hub
+PACKAGE P20 Hub
+PACKAGE P40 Annex
+PACKAGE P60 Annex
+PACKAGE P80 Hub
+PACKAGE P65 Annex
+PACKAGE P30 Annex      # duplicate ID: rejected
+SHOW TREE
+
+FIND PACKAGE P65       # found; prints the search path
+FIND PACKAGE P99       # not found
+
+REMOVE PACKAGE P20     # leaf
+SHOW TREE
+REMOVE PACKAGE P60     # one child: P65 takes its place
+SHOW TREE
+REMOVE PACKAGE P50     # two children: in-order successor P65 replaces the root
+SHOW TREE
+
+ROUTINE R1 P40
+REMOVE PACKAGE P40     # rejected: pending request R1 uses it
+CANCEL R1
+REMOVE PACKAGE P40     # allowed once the request is cancelled
+REMOVE PACKAGE P99     # unknown ID
+SHOW PACKAGES
+VERIFY

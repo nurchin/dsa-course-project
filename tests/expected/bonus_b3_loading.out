@@ -1,0 +1,39 @@
+#1 VERTEX Depot Hall
+    OK: added vertices Depot, Hall
+#2 ROAD Depot Hall 5
+    OK: road Depot-Hall, travel time 5
+#3 VEHICLE Van1 Depot ROUTINE
+    OK: vehicle Van1 at Depot, can do ROUTINE, available
+    map frozen: 2 vertices, 1 road (static from now on)
+#4 VEHICLE Van2 Depot ROUTINE
+    OK: vehicle Van2 at Depot, can do ROUTINE, available
+#5 PACKAGE L1 Hall 1 1
+    OK: package L1 -> Hall (weight 1, value 1)
+#6 PACKAGE L2 Hall 3 4
+    OK: package L2 -> Hall (weight 3, value 4)
+#7 PACKAGE L3 Hall 4 5
+    OK: package L3 -> Hall (weight 4, value 5)
+      AVL rebalance: RR case at L1: left rotation
+#8 PACKAGE L4 Hall 5 7
+    OK: package L4 -> Hall (weight 5, value 7)
+#9 LOAD Van1 7
+    LOAD PLAN for Van1, capacity 7: L2, L3 (weight 7 of 7, value 9)
+      candidates: L1 (w 1, v 1), L2 (w 3, v 4), L3 (w 4, v 5), L4 (w 5, v 7)
+#10 LOAD Van1 0
+    LOAD PLAN for Van1, capacity 0: nothing fits (weight 0 of 0, value 0)
+      candidates: L1 (w 1, v 1), L2 (w 3, v 4), L3 (w 4, v 5), L4 (w 5, v 7)
+#11 LOAD Van1 13
+    LOAD PLAN for Van1, capacity 13: L1, L2, L3, L4 (weight 13 of 13, value 17)
+      candidates: L1 (w 1, v 1), L2 (w 3, v 4), L3 (w 4, v 5), L4 (w 5, v 7)
+#12 ROUTINE R1 L4
+    OK: routine request R1 for package L4 -> Hall, arrival 1, pending
+#13 DISPATCH
+    DISPATCHED: R1 (routine, package L4) -> Van1 at Depot
+      route Depot-Hall, cost 5
+#14 LOAD Van2 7
+    LOAD PLAN for Van2, capacity 7: L2, L3 (weight 7 of 7, value 9)
+      candidates: L1 (w 1, v 1), L2 (w 3, v 4), L3 (w 4, v 5)
+#15 LOAD Van1 10001
+    ERROR: capacity must be from 0 to 10000, not 10001
+#16 LOAD Nobody 5
+    ERROR: unknown vehicle Nobody

@@ -1,0 +1,38 @@
+# Bonus B-2: closing and reopening roads; routes are recomputed on demand.
+#   python3 -m clede samples/bonus_b2_closures.txt
+# Same roads as the reference scenario, plus a spur D-E.
+
+VERTEX A B C D E
+ROAD A B 2
+ROAD B C 3
+ROAD A C 8
+ROAD C D 2
+ROAD B D 7
+ROAD D E 4
+
+ROUTE A D          # A-B-C-D, cost 7
+CLOSE B C
+ROUTE A D          # changed: A-B-D, cost 9
+CLOSE B D
+ROUTE A D          # changed: A-C-D, cost 10
+CLOSE A C
+ROUTE A D          # unreachable: every road out of A towards D is closed
+ROUTE A B          # A-B is still open
+
+VEHICLE V1 A BOTH
+EMERGENCY E1 E 4
+DISPATCH           # no assignment: E unreachable from V1
+REOPEN B C
+ROUTE A E          # A-B-C-D-E, cost 11
+DISPATCH           # E1 -> V1 by A-B-C-D-E
+CLOSE C D          # closing a road on the way does not interrupt the trip
+COMPLETE E1        # V1 arrives at E
+ROUTE E A          # recomputed with C-D closed: unreachable
+
+CLOSE C D          # already closed: rejected
+REOPEN A D         # no such road: rejected
+REOPEN C D
+REOPEN B D
+REOPEN A C
+ROUTE E A          # every road open again: E-D-C-B-A, cost 11
+SHOW MAP

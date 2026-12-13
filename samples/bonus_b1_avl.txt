@@ -1,0 +1,38 @@
+# Bonus B-1: the AVL package index and its four rotation cases.
+#   python3 -m clede samples/bonus_b1_avl.txt
+# For comparison, the same inserts in a plain BST:
+#   python3 -m clede --bst samples/bonus_b1_avl.txt
+# (Two-digit keys, so string order is numeric order.)
+
+VERTEX Hub
+
+# LL case: K30, K20, K10 lean left; one right rotation at K30.
+PACKAGE K30 Hub
+PACKAGE K20 Hub
+PACKAGE K10 Hub
+SHOW TREE
+
+# RR case: K40, K50 lean right under K30; one left rotation at K30.
+PACKAGE K40 Hub
+PACKAGE K50 Hub
+SHOW TREE
+
+# RL case: K15 then K12 make K10 right-heavy with a left-leaning child.
+PACKAGE K15 Hub
+PACKAGE K12 Hub
+SHOW TREE
+
+# LR case: K45 then K47 make K50 left-heavy with a right-leaning child.
+PACKAGE K45 Hub
+PACKAGE K47 Hub
+SHOW TREE
+
+# Rebalancing after delete: removing K10 and K15 leaves K20 right-heavy (RR).
+REMOVE PACKAGE K10
+REMOVE PACKAGE K15
+SHOW TREE
+
+# Two-children delete of the root: successor K45 takes its place.
+REMOVE PACKAGE K40
+SHOW TREE
+VERIFY

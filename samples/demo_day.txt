@@ -1,0 +1,69 @@
+# A day on campus. Run after the map:
+#   python3 -m clede samples/campus_map.txt samples/demo_day.txt
+
+# --- fleet and packages ---------------------------------------------------
+VEHICLE Amb1 Clinic EMERGENCY
+VEHICLE Van1 Depot ROUTINE
+VEHICLE Van2 Library BOTH
+VEHICLE Cart3 DormA ROUTINE
+
+PACKAGE PK100 DormA
+PACKAGE PK200 ScienceLab
+PACKAGE PK300 Observatory
+PACKAGE PK400 Sports
+PACKAGE PK150 Cafe 2 5
+
+# --- requests arrive ------------------------------------------------------
+ROUTINE R1 PK300           # Observatory: unreachable, will be bypassed
+ROUTINE R2 PK100
+EMERGENCY E1 Admin 3
+EMERGENCY E2 DormB 5
+EMERGENCY E3 Gate 5        # same urgency as E2 but arrives later
+ROUTINE R3 PK200
+SHOW QUEUES
+
+# --- dispatching ----------------------------------------------------------
+DISPATCH    # E2 first: Amb1 and Van2 both need 7 min; the tie goes to the smaller ID, Amb1
+DISPATCH    # E3 next (urgency 5, later arrival): Van2
+DISPATCH    # E1 has no free emergency vehicle and R1 is unreachable: both bypassed, R2 -> Cart3
+SHOW QUEUES
+SHOW VEHICLES
+
+COMPLETE E2                # Amb1 is now free at DormB
+DISPATCH    # E1 -> Amb1
+DISPATCH    # R1 bypassed again, R3 -> Van1
+DISPATCH    # nothing is serviceable now
+
+# --- rejected commands: state is unchanged after each ------------------------
+CANCEL R2                  # assigned, not pending
+COMPLETE R1                # pending, not assigned
+VEHICLE Van1 Gate ROUTINE  # duplicate vehicle ID
+PACKAGE PK100 Gate         # duplicate package ID
+EMERGENCY E1 Gate 2        # duplicate request ID
+EMERGENCY E9 Gate 7        # urgency out of range
+EMERGENCY E9 Nowhere 3     # unknown vertex
+ROAD Gate Cafe 3           # the map is static
+REMOVE PACKAGE PK100       # used by assigned R2
+REMOVE VEHICLE Van1        # busy
+ROUTINE R4 PK999           # unknown package
+FLY Van1 Gate              # unknown command
+ROUTE Gate Observatory     # a query, answered "unreachable"
+
+# --- finishing the day ----------------------------------------------------
+COMPLETE R2
+COMPLETE E3
+COMPLETE E1
+COMPLETE R3
+CANCEL R1
+REMOVE PACKAGE PK300
+ROUTINE R4 PK400
+ROUTINE R5 PK150
+DISPATCH
+DISPATCH
+COMPLETE R4
+CANCEL R1                  # already cancelled
+SHOW VEHICLES
+SHOW REQUESTS
+SHOW PACKAGES
+VERIFY
+SHOW LOG LAST 8

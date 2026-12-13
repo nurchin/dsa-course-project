@@ -1,0 +1,83 @@
+#1 VERTEX Hub
+    OK: added vertex Hub
+#2 PACKAGE K30 Hub
+    OK: package K30 -> Hub (weight 1, value 1)
+    map frozen: 1 vertex, 0 roads (static from now on)
+#3 PACKAGE K20 Hub
+    OK: package K20 -> Hub (weight 1, value 1)
+#4 PACKAGE K10 Hub
+    OK: package K10 -> Hub (weight 1, value 1)
+      AVL rebalance: LL case at K30: right rotation
+#5 SHOW TREE
+    package index: AVL tree, 3 packages, height 2
+      K20 (h=2, bf=0)
+      |-- L: K10 (h=1, bf=0)
+      `-- R: K30 (h=1, bf=0)
+#6 PACKAGE K40 Hub
+    OK: package K40 -> Hub (weight 1, value 1)
+#7 PACKAGE K50 Hub
+    OK: package K50 -> Hub (weight 1, value 1)
+      AVL rebalance: RR case at K30: left rotation
+#8 SHOW TREE
+    package index: AVL tree, 5 packages, height 3
+      K20 (h=3, bf=-1)
+      |-- L: K10 (h=1, bf=0)
+      `-- R: K40 (h=2, bf=0)
+          |-- L: K30 (h=1, bf=0)
+          `-- R: K50 (h=1, bf=0)
+#9 PACKAGE K15 Hub
+    OK: package K15 -> Hub (weight 1, value 1)
+#10 PACKAGE K12 Hub
+    OK: package K12 -> Hub (weight 1, value 1)
+      AVL rebalance: RL case at K10: right rotation at K15, then left rotation at K10
+#11 SHOW TREE
+    package index: AVL tree, 7 packages, height 3
+      K20 (h=3, bf=0)
+      |-- L: K12 (h=2, bf=0)
+      |   |-- L: K10 (h=1, bf=0)
+      |   `-- R: K15 (h=1, bf=0)
+      `-- R: K40 (h=2, bf=0)
+          |-- L: K30 (h=1, bf=0)
+          `-- R: K50 (h=1, bf=0)
+#12 PACKAGE K45 Hub
+    OK: package K45 -> Hub (weight 1, value 1)
+#13 PACKAGE K47 Hub
+    OK: package K47 -> Hub (weight 1, value 1)
+      AVL rebalance: LR case at K50: left rotation at K45, then right rotation at K50
+#14 SHOW TREE
+    package index: AVL tree, 9 packages, height 4
+      K20 (h=4, bf=-1)
+      |-- L: K12 (h=2, bf=0)
+      |   |-- L: K10 (h=1, bf=0)
+      |   `-- R: K15 (h=1, bf=0)
+      `-- R: K40 (h=3, bf=-1)
+          |-- L: K30 (h=1, bf=0)
+          `-- R: K47 (h=2, bf=0)
+              |-- L: K45 (h=1, bf=0)
+              `-- R: K50 (h=1, bf=0)
+#15 REMOVE PACKAGE K10
+    OK: package K10 deleted (leaf)
+#16 REMOVE PACKAGE K15
+    OK: package K15 deleted (leaf)
+      AVL rebalance: RR case at K20: left rotation
+#17 SHOW TREE
+    package index: AVL tree, 7 packages, height 3
+      K40 (h=3, bf=0)
+      |-- L: K20 (h=2, bf=0)
+      |   |-- L: K12 (h=1, bf=0)
+      |   `-- R: K30 (h=1, bf=0)
+      `-- R: K47 (h=2, bf=0)
+          |-- L: K45 (h=1, bf=0)
+          `-- R: K50 (h=1, bf=0)
+#18 REMOVE PACKAGE K40
+    OK: package K40 deleted (two children; replaced by in-order successor K45)
+#19 SHOW TREE
+    package index: AVL tree, 6 packages, height 3
+      K45 (h=3, bf=0)
+      |-- L: K20 (h=2, bf=0)
+      |   |-- L: K12 (h=1, bf=0)
+      |   `-- R: K30 (h=1, bf=0)
+      `-- R: K47 (h=2, bf=-1)
+          `-- R: K50 (h=1, bf=0)
+#20 VERIFY
+    OK: all structures consistent (AVL tree valid, request index valid, heap property holds, routine queue in arrival order, vehicles, requests and packages agree)

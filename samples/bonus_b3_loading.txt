@@ -1,0 +1,24 @@
+# Bonus B-3: 0/1 package loading for one van by dynamic programming.
+#   python3 -m clede samples/bonus_b3_loading.txt
+# PACKAGE <id> <destination> <weight> <value>
+
+VERTEX Depot Hall
+ROAD Depot Hall 5
+VEHICLE Van1 Depot ROUTINE
+VEHICLE Van2 Depot ROUTINE
+
+PACKAGE L1 Hall 1 1
+PACKAGE L2 Hall 3 4
+PACKAGE L3 Hall 4 5
+PACKAGE L4 Hall 5 7
+
+LOAD Van1 7        # best is L2+L3 (weight 7, value 9); a value-per-weight greedy takes L4+L1 = 8
+LOAD Van1 0        # nothing fits
+LOAD Van1 13       # everything fits (weight 13, value 17)
+
+# A package already on an assigned trip is not offered again.
+ROUTINE R1 L4
+DISPATCH
+LOAD Van2 7        # L4 is on Van1's trip now; L2+L3 is still best
+LOAD Van1 10001    # rejected: capacity limit is 10000
+LOAD Nobody 5      # rejected: unknown vehicle

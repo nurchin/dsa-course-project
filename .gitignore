@@ -1,0 +1,130 @@
+# ---------------------------------------------------------------- Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+.venv/
+venv/
+env/
+ENV/
+.python-version
+.env
+.env.*
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.pyre/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------- Submission archives
+*.zip
+
+# ---------------------------------------------------------------- OS files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ---------------------------------------------------------------- Editors and IDEs
+.vscode/
+.idea/
+*.iml
+.fleet/
+.history/
+*.swp
+*.swo
+*~
+.project
+.settings/
+.classpath
+
+# ---------------------------------------------------------------- AI assistants and agents
+# Claude / Claude Code
+CLAUDE.md
+CLAUDE.local.md
+**/CLAUDE.md
+.claude/
+.claudeignore
+.mcp.json
+# OpenAI Codex / generic agents
+AGENTS.md
+**/AGENTS.md
+AGENT.md
+.agents/
+.agent/
+.codex/
+# Google Gemini
+GEMINI.md
+.gemini/
+.geminiignore
+# GitHub Copilot
+.github/copilot-instructions.md
+.github/instructions/
+.github/prompts/
+.github/chatmodes/
+.copilot/
+# Cursor
+.cursor/
+.cursorrules
+.cursorignore
+.cursorindexingignore
+# Windsurf / Codeium
+.windsurf/
+.windsurfrules
+.codeium/
+.codeiumignore
+# Aider
+.aider*
+# Continue
+.continue/
+.continuerc.json
+# Cline / Roo Code
+.clinerules
+.clinerules/
+.cline/
+.roo/
+.roomodes
+.rooignore
+# Amazon Q / Kiro
+.amazonq/
+.kiro/
+# JetBrains Junie and AI Assistant
+.junie/
+.aiassistant/
+# Other assistants
+.tabnine/
+.tabnineignore
+.qodo/
+.augment/
+.augment-guidelines
+.trae/
+.opencode/
+opencode.json
+.goose/
+.goosehints
+.sourcegraph/
+.supermaven/
+.void/
+.zed/
+.specstory/
+.ai/
+.llm/
+*.prompt.md

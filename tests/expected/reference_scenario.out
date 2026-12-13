@@ -1,0 +1,59 @@
+#1 VERTEX A B C D
+    OK: added vertices A, B, C, D
+#2 ROAD A B 2
+    OK: road A-B, travel time 2
+#3 ROAD B C 3
+    OK: road B-C, travel time 3
+#4 ROAD A C 8
+    OK: road A-C, travel time 8
+#5 ROAD C D 2
+    OK: road C-D, travel time 2
+#6 ROAD B D 7
+    OK: road B-D, travel time 7
+#7 VEHICLE V1 A BOTH
+    OK: vehicle V1 at A, can do BOTH, available
+    map frozen: 4 vertices, 5 roads (static from now on)
+#8 PACKAGE P1 C
+    OK: package P1 -> C (weight 1, value 1)
+#9 ROUTINE R1 P1
+    OK: routine request R1 for package P1 -> C, arrival 1, pending
+#10 EMERGENCY E1 D 5
+    OK: emergency request E1 at D, urgency 5, arrival 2, pending
+#11 DISPATCH
+    DISPATCHED: E1 (emergency, urgency 5) -> V1 at A
+      route A-B-C-D, cost 7
+#12 COMPLETE E1
+    COMPLETED: E1 by V1; V1 is available at D
+#13 SHOW VEHICLES
+    vehicles: 1, in roster (linked list) order
+      ID  AT  CAN DO  STATE      TASK
+      V1  D   BOTH    available  -
+#14 SHOW REQUESTS
+    requests: 2, in arrival order
+      ID  TYPE       DEST  ARRIVAL  STATE      DETAILS
+      R1  routine    C     1        pending    package P1
+      E1  emergency  D     2        completed  urgency 5; V1 via A-B-C-D, cost 7
+#15 SHOW QUEUES
+    routine queue, front to back (1): R1 (arrival 1, P1 -> C)
+    emergency heap, in priority order (0): empty
+    emergency heap array, index 0 = root: []
+#16 ROUTE A D
+    ROUTE A -> D: A-B-C-D, cost 7
+#17 SHOW LOG
+    audit log: 16 entries, oldest first
+      #1    CMD      VERTEX A B C D
+      #2    CMD      ROAD A B 2
+      #3    CMD      ROAD B C 3
+      #4    CMD      ROAD A C 8
+      #5    CMD      ROAD C D 2
+      #6    CMD      ROAD B D 7
+      #7    CMD      VEHICLE V1 A BOTH
+      #8    CMD      PACKAGE P1 C
+      #9    CMD      ROUTINE R1 P1
+      #10   CMD      EMERGENCY E1 D 5
+      #11   DISPATCH E1 -> V1, route A-B-C-D, cost 7
+      #12   COMPLETE E1 by V1; V1 is available at D
+      #13   QUERY    SHOW VEHICLES
+      #14   QUERY    SHOW REQUESTS
+      #15   QUERY    SHOW QUEUES
+      #16   QUERY    ROUTE A D

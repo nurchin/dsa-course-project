@@ -1,0 +1,188 @@
+#1 VERTEX Depot Gate Admin Library Cafe DormA DormB ScienceLab Clinic Sports Observatory
+    OK: added vertices Depot, Gate, Admin, Library, Cafe, DormA, DormB, ScienceLab, Clinic, Sports, Observatory
+#2 ROAD Depot Gate 4
+    OK: road Depot-Gate, travel time 4
+#3 ROAD Gate Admin 3
+    OK: road Gate-Admin, travel time 3
+#4 ROAD Admin Library 2
+    OK: road Admin-Library, travel time 2
+#5 ROAD Library Cafe 2
+    OK: road Library-Cafe, travel time 2
+#6 ROAD Cafe DormA 3
+    OK: road Cafe-DormA, travel time 3
+#7 ROAD DormA DormB 2
+    OK: road DormA-DormB, travel time 2
+#8 ROAD Admin ScienceLab 5
+    OK: road Admin-ScienceLab, travel time 5
+#9 ROAD ScienceLab Clinic 2
+    OK: road ScienceLab-Clinic, travel time 2
+#10 ROAD Library Clinic 6
+    OK: road Library-Clinic, travel time 6
+#11 ROAD Clinic Sports 4
+    OK: road Clinic-Sports, travel time 4
+#12 ROAD Sports DormB 3
+    OK: road Sports-DormB, travel time 3
+#13 ROAD Depot Sports 9
+    OK: road Depot-Sports, travel time 9
+#14 ROAD Cafe Clinic 4
+    OK: road Cafe-Clinic, travel time 4
+#15 FREEZE
+    OK: map frozen: 11 vertices, 13 roads (static from now on)
+#16 VEHICLE Amb1 Clinic EMERGENCY
+    OK: vehicle Amb1 at Clinic, can do EMERGENCY, available
+#17 VEHICLE Van1 Depot ROUTINE
+    OK: vehicle Van1 at Depot, can do ROUTINE, available
+#18 VEHICLE Van2 Library BOTH
+    OK: vehicle Van2 at Library, can do BOTH, available
+#19 VEHICLE Cart3 DormA ROUTINE
+    OK: vehicle Cart3 at DormA, can do ROUTINE, available
+#20 PACKAGE PK100 DormA
+    OK: package PK100 -> DormA (weight 1, value 1)
+#21 PACKAGE PK200 ScienceLab
+    OK: package PK200 -> ScienceLab (weight 1, value 1)
+#22 PACKAGE PK300 Observatory
+    OK: package PK300 -> Observatory (weight 1, value 1)
+      AVL rebalance: RR case at PK100: left rotation
+#23 PACKAGE PK400 Sports
+    OK: package PK400 -> Sports (weight 1, value 1)
+#24 PACKAGE PK150 Cafe 2 5
+    OK: package PK150 -> Cafe (weight 2, value 5)
+#25 ROUTINE R1 PK300
+    OK: routine request R1 for package PK300 -> Observatory, arrival 1, pending
+#26 ROUTINE R2 PK100
+    OK: routine request R2 for package PK100 -> DormA, arrival 2, pending
+#27 EMERGENCY E1 Admin 3
+    OK: emergency request E1 at Admin, urgency 3, arrival 3, pending
+#28 EMERGENCY E2 DormB 5
+    OK: emergency request E2 at DormB, urgency 5, arrival 4, pending
+#29 EMERGENCY E3 Gate 5
+    OK: emergency request E3 at Gate, urgency 5, arrival 5, pending
+#30 ROUTINE R3 PK200
+    OK: routine request R3 for package PK200 -> ScienceLab, arrival 6, pending
+#31 SHOW QUEUES
+    routine queue, front to back (3): R1 (arrival 1, PK300 -> Observatory), R2 (arrival 2, PK100 -> DormA), R3 (arrival 6, PK200 -> ScienceLab)
+    emergency heap, in priority order (3): E2 (urgency 5, arrival 4, at DormB), E3 (urgency 5, arrival 5, at Gate), E1 (urgency 3, arrival 3, at Admin)
+    emergency heap array, index 0 = root: [E2, E1, E3]
+#32 DISPATCH
+    DISPATCHED: E2 (emergency, urgency 5) -> Amb1 at Clinic
+      route Clinic-Sports-DormB, cost 7
+#33 DISPATCH
+    DISPATCHED: E3 (emergency, urgency 5) -> Van2 at Library
+      route Library-Admin-Gate, cost 5
+#34 DISPATCH
+    DISPATCHED: R2 (routine, package PK100) -> Cart3 at DormA
+      route DormA, cost 0
+      bypassed E1 (emergency, urgency 3): no available emergency-capable vehicle; stays pending
+      bypassed R1 (routine, package PK300): Observatory is unreachable from every available routine-capable vehicle; stays pending
+#35 SHOW QUEUES
+    routine queue, front to back (2): R1 (arrival 1, PK300 -> Observatory), R3 (arrival 6, PK200 -> ScienceLab)
+    emergency heap, in priority order (1): E1 (urgency 3, arrival 3, at Admin)
+    emergency heap array, index 0 = root: [E1]
+#36 SHOW VEHICLES
+    vehicles: 4, in roster (linked list) order
+      ID     AT       CAN DO     STATE      TASK
+      Amb1   Clinic   EMERGENCY  busy       E2
+      Van1   Depot    ROUTINE    available  -
+      Van2   Library  BOTH       busy       E3
+      Cart3  DormA    ROUTINE    busy       R2
+#37 COMPLETE E2
+    COMPLETED: E2 by Amb1; Amb1 is available at DormB
+#38 DISPATCH
+    DISPATCHED: E1 (emergency, urgency 3) -> Amb1 at DormB
+      route DormB-DormA-Cafe-Library-Admin, cost 9
+#39 DISPATCH
+    DISPATCHED: R3 (routine, package PK200) -> Van1 at Depot
+      route Depot-Gate-Admin-ScienceLab, cost 12
+      bypassed R1 (routine, package PK300): Observatory is unreachable from every available routine-capable vehicle; stays pending
+#40 DISPATCH
+    NO ASSIGNMENT POSSIBLE: the only pending request is not serviceable
+      bypassed R1 (routine, package PK300): no available routine-capable vehicle; stays pending
+#41 CANCEL R2
+    ERROR: cannot cancel R2: it is assigned; only a pending request can be cancelled
+#42 COMPLETE R1
+    ERROR: cannot complete R1: it is pending; only an assigned request can be completed
+#43 VEHICLE Van1 Gate ROUTINE
+    ERROR: duplicate vehicle ID Van1
+#44 PACKAGE PK100 Gate
+    ERROR: duplicate package ID PK100
+#45 EMERGENCY E1 Gate 2
+    ERROR: duplicate request ID E1
+#46 EMERGENCY E9 Gate 7
+    ERROR: urgency must be from 1 (lowest) to 5 (highest), not 7
+#47 EMERGENCY E9 Nowhere 3
+    ERROR: unknown vertex Nowhere
+#48 ROAD Gate Cafe 3
+    ERROR: the map is static: it was frozen at event #15, so VERTEX and ROAD are no longer accepted
+#49 REMOVE PACKAGE PK100
+    ERROR: cannot delete package PK100: assigned request R2 refers to it
+#50 REMOVE VEHICLE Van1
+    ERROR: cannot remove Van1: it is busy with R3
+#51 ROUTINE R4 PK999
+    ERROR: unknown package PK999
+#52 FLY Van1 Gate
+    ERROR: unknown command 'FLY'; type HELP for the list
+#53 ROUTE Gate Observatory
+    ROUTE Gate -> Observatory: unreachable
+#54 COMPLETE R2
+    COMPLETED: R2 by Cart3; Cart3 is available at DormA
+#55 COMPLETE E3
+    COMPLETED: E3 by Van2; Van2 is available at Gate
+#56 COMPLETE E1
+    COMPLETED: E1 by Amb1; Amb1 is available at Admin
+#57 COMPLETE R3
+    COMPLETED: R3 by Van1; Van1 is available at ScienceLab
+#58 CANCEL R1
+    CANCELLED: R1 (routine, package PK300), was pending
+#59 REMOVE PACKAGE PK300
+    OK: package PK300 deleted (one child)
+#60 ROUTINE R4 PK400
+    OK: routine request R4 for package PK400 -> Sports, arrival 7, pending
+#61 ROUTINE R5 PK150
+    OK: routine request R5 for package PK150 -> Cafe, arrival 8, pending
+#62 DISPATCH
+    DISPATCHED: R4 (routine, package PK400) -> Cart3 at DormA
+      route DormA-DormB-Sports, cost 5
+#63 DISPATCH
+    DISPATCHED: R5 (routine, package PK150) -> Van1 at ScienceLab
+      route ScienceLab-Clinic-Cafe, cost 6
+#64 COMPLETE R4
+    COMPLETED: R4 by Cart3; Cart3 is available at Sports
+#65 CANCEL R1
+    ERROR: cannot cancel R1: it is cancelled; only a pending request can be cancelled
+#66 SHOW VEHICLES
+    vehicles: 4, in roster (linked list) order
+      ID     AT          CAN DO     STATE      TASK
+      Amb1   Admin       EMERGENCY  available  -
+      Van1   ScienceLab  ROUTINE    busy       R5
+      Van2   Gate        BOTH       available  -
+      Cart3  Sports      ROUTINE    available  -
+#67 SHOW REQUESTS
+    requests: 8, in arrival order
+      ID  TYPE       DEST         ARRIVAL  STATE      DETAILS
+      R1  routine    Observatory  1        cancelled  package PK300
+      R2  routine    DormA        2        completed  package PK100; Cart3 via DormA, cost 0
+      E1  emergency  Admin        3        completed  urgency 3; Amb1 via DormB-DormA-Cafe-Library-Admin, cost 9
+      E2  emergency  DormB        4        completed  urgency 5; Amb1 via Clinic-Sports-DormB, cost 7
+      E3  emergency  Gate         5        completed  urgency 5; Van2 via Library-Admin-Gate, cost 5
+      R3  routine    ScienceLab   6        completed  package PK200; Van1 via Depot-Gate-Admin-ScienceLab, cost 12
+      R4  routine    Sports       7        completed  package PK400; Cart3 via DormA-DormB-Sports, cost 5
+      R5  routine    Cafe         8        assigned   package PK150; Van1 via ScienceLab-Clinic-Cafe, cost 6
+#68 SHOW PACKAGES
+    packages: 4, in-order walk of the AVL tree
+      ID     DEST        WEIGHT  VALUE  STATUS
+      PK100  DormA       1       1      delivered by R2
+      PK150  Cafe        2       5      requested by R5
+      PK200  ScienceLab  1       1      delivered by R3
+      PK400  Sports      1       1      delivered by R4
+#69 VERIFY
+    OK: all structures consistent (AVL tree valid, request index valid, heap property holds, routine queue in arrival order, vehicles, requests and packages agree)
+#70 SHOW LOG LAST 8
+    audit log: last 8 of 69 entries, newest first
+      #69   QUERY    VERIFY
+      #68   QUERY    SHOW PACKAGES
+      #67   QUERY    SHOW REQUESTS
+      #66   QUERY    SHOW VEHICLES
+      #65   ERROR    CANCEL R1: cannot cancel R1: it is cancelled; only a pending request can be cancelled
+      #64   COMPLETE R4 by Cart3; Cart3 is available at Sports
+      #63   DISPATCH R5 -> Van1, route ScienceLab-Clinic-Cafe, cost 6
+      #62   DISPATCH R4 -> Cart3, route DormA-DormB-Sports, cost 5

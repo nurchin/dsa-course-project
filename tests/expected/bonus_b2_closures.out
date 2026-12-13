@@ -1,0 +1,71 @@
+#1 VERTEX A B C D E
+    OK: added vertices A, B, C, D, E
+#2 ROAD A B 2
+    OK: road A-B, travel time 2
+#3 ROAD B C 3
+    OK: road B-C, travel time 3
+#4 ROAD A C 8
+    OK: road A-C, travel time 8
+#5 ROAD C D 2
+    OK: road C-D, travel time 2
+#6 ROAD B D 7
+    OK: road B-D, travel time 7
+#7 ROAD D E 4
+    OK: road D-E, travel time 4
+#8 ROUTE A D
+    ROUTE A -> D: A-B-C-D, cost 7
+#9 CLOSE B C
+    OK: road B-C (travel time 3) is closed; routes are recomputed on demand
+#10 ROUTE A D
+    ROUTE A -> D: A-B-D, cost 9
+#11 CLOSE B D
+    OK: road B-D (travel time 7) is closed; routes are recomputed on demand
+#12 ROUTE A D
+    ROUTE A -> D: A-C-D, cost 10
+#13 CLOSE A C
+    OK: road A-C (travel time 8) is closed; routes are recomputed on demand
+#14 ROUTE A D
+    ROUTE A -> D: unreachable
+#15 ROUTE A B
+    ROUTE A -> B: A-B, cost 2
+#16 VEHICLE V1 A BOTH
+    OK: vehicle V1 at A, can do BOTH, available
+    map frozen: 5 vertices, 6 roads (static from now on)
+#17 EMERGENCY E1 E 4
+    OK: emergency request E1 at E, urgency 4, arrival 1, pending
+#18 DISPATCH
+    NO ASSIGNMENT POSSIBLE: the only pending request is not serviceable
+      bypassed E1 (emergency, urgency 4): E is unreachable from every available emergency-capable vehicle; stays pending
+#19 REOPEN B C
+    OK: road B-C (travel time 3) is open again; routes are recomputed on demand
+#20 ROUTE A E
+    ROUTE A -> E: A-B-C-D-E, cost 11
+#21 DISPATCH
+    DISPATCHED: E1 (emergency, urgency 4) -> V1 at A
+      route A-B-C-D-E, cost 11
+#22 CLOSE C D
+    OK: road C-D (travel time 2) is closed; routes are recomputed on demand
+#23 COMPLETE E1
+    COMPLETED: E1 by V1; V1 is available at E
+#24 ROUTE E A
+    ROUTE E -> A: unreachable
+#25 CLOSE C D
+    ERROR: road C-D is already closed
+#26 REOPEN A D
+    ERROR: there is no road between A and D
+#27 REOPEN C D
+    OK: road C-D (travel time 2) is open again; routes are recomputed on demand
+#28 REOPEN B D
+    OK: road B-D (travel time 7) is open again; routes are recomputed on demand
+#29 REOPEN A C
+    OK: road A-C (travel time 8) is open again; routes are recomputed on demand
+#30 ROUTE E A
+    ROUTE E -> A: E-D-C-B-A, cost 11
+#31 SHOW MAP
+    map: 5 vertices, 6 roads, frozen
+      A: B (2), C (8)
+      B: A (2), C (3), D (7)
+      C: B (3), A (8), D (2)
+      D: C (2), B (7), E (4)
+      E: D (4)
+    closed roads: none

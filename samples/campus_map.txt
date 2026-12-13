@@ -1,0 +1,22 @@
+# A small campus: 11 buildings and 13 two-way roads (travel times in minutes).
+# The Observatory has no road yet, so every route to it is unreachable.
+# Use it with a scenario file, for example:
+#   python3 -m clede samples/campus_map.txt samples/demo_day.txt
+
+VERTEX Depot Gate Admin Library Cafe DormA DormB ScienceLab Clinic Sports Observatory
+
+ROAD Depot Gate 4
+ROAD Gate Admin 3
+ROAD Admin Library 2
+ROAD Library Cafe 2
+ROAD Cafe DormA 3
+ROAD DormA DormB 2
+ROAD Admin ScienceLab 5
+ROAD ScienceLab Clinic 2
+ROAD Library Clinic 6
+ROAD Clinic Sports 4
+ROAD Sports DormB 3
+ROAD Depot Sports 9
+ROAD Cafe Clinic 4
+
+FREEZE
