@@ -18,7 +18,7 @@ Group 10 has two members.
 
 ## Language and version
 
-Python 3, tested with **Python 3.10.11**, 3.11 and 3.12 (3.8 or newer should work).
+Python 3, tested with **Python 3.10.11**.
 Only the standard library is used; there is nothing to install.
 
 All required structures are our own code: the BST/AVL tree, the vehicle
