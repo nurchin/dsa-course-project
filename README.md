@@ -1,17 +1,20 @@
 # Campus Logistics and Emergency Dispatch Engine (CLEDE)
 
-CSCI 2304 Data Structures & Algorithms, Fall 2026, course project version 1.
+Fall 2026 Data Structures & Algorithms (CSCI-2304 - 11146), course project version 1.
+
+**Group 10**, submission file `Group10-CLEDE.zip`.
 
 A deterministic, command-driven console simulation that dispatches campus
 service vehicles to routine deliveries and emergencies over a static road map.
 
 ## Team
 
+Group 10 has two members.
+
 | Member | Student ID |
 |--------|------------|
-| _Name 1_ | _ID 1_ |
-| _Name 2_ | _ID 2_ |
-| _Name 3_ | _ID 3_ |
+| Murad Aghamirzayev | 17488 |
+| Nurchin Mammadli | 19764 |
 
 ## Language and version
 
@@ -279,6 +282,5 @@ tests/                    unit tests and recorded sample outputs
 
 | Member | Contribution |
 |--------|--------------|
-| _Name 1_ | _e.g. package index BST and AVL (FR-2.1, B-1), 0/1 loading (B-3), their tests_ |
-| _Name 2_ | _e.g. vehicle list, routine queue, emergency heap, dispatcher (FR-2.2, FR-3.x), service windows (B-4), their tests_ |
-| _Name 3_ | _e.g. graph and Dijkstra (FR-4.1), road closures (B-2), audit log, command interface, sample inputs, end-to-end tests_ |
+| Murad Aghamirzayev (17488) | Campus graph and Dijkstra routing (FR-4.1), road closures (B-2), integrated dispatcher (FR-3.3), command interface and state model (FR-1.1), audit log (FR-5.1), sample inputs, end-to-end and dispatcher tests |
+| Nurchin Mammadli (19764) | Package index BST and AVL tree (FR-2.1, B-1), vehicle linked list (FR-2.2), routine FIFO queue (FR-3.1), emergency binary heap (FR-3.2), 0/1 loading (B-3), service windows (B-4), unit tests for these structures |
